@@ -1,0 +1,62 @@
+[project]
+name = "filmvault"
+version = "0.1.0"
+description = "Scan a folder, organize videos into a structured archive, and compress them with verified integrity."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "YeonPotato", email = "duswns789@gmail.com" }
+]
+requires-python = ">=3.13"
+keywords = ["video", "archive", "compression", "ffmpeg", "av1", "prores", "backup"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Video",
+    "Topic :: System :: Archiving",
+]
+dependencies = [
+    "blake3>=1.0.8",
+    "rich>=15.0.0",
+    "typer>=0.24.1",
+]
+
+[project.scripts]
+filmvault = "filmvault.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/YeonPotato/filmvault"
+Repository = "https://github.com/YeonPotato/filmvault"
+Issues = "https://github.com/YeonPotato/filmvault/issues"
+
+[build-system]
+requires = ["uv_build>=0.11.6,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "ruff>=0.15.10",
+    "ty>=0.0.30",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "RUF"]
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
