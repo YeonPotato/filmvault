@@ -41,3 +41,13 @@ samples/
 .env
 .env.*
 !.env.example
+
+# Claude Code session state (not committed; each session regenerates)
+.claude/tmp/
+.claude/harness/sessions/
+.claude/harness/events.jsonl
+.claude/settings.local.json
+
+# Test corpus downloads (large, fetched on CI)
+tests/corpus/downloads/
+tests/corpus/cache/
