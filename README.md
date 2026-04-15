@@ -97,9 +97,16 @@ After `organize`, a project folder looks like:
 - [ ] Camera-specific plugins (DJI, Blackmagic, RED, Sony)
 - [ ] Per-scene CRF via `ab-av1`
 
+## Documentation
+
+- [docs/PDR.md](docs/PDR.md) — product definition: users, scope, success criteria, profile contracts, phased roadmap
+- [docs/architecture.md](docs/architecture.md) — module boundaries, pipeline stages, data model, plugin hooks
+- [docs/research.md](docs/research.md) — scientific basis for codec / color / integrity decisions, with citations
+- [CLAUDE.md](CLAUDE.md) — coding conventions and design principles (authoritative for contributors)
+
 ## Contributing
 
-This is an early-stage project. Issues, ideas, and pull requests are welcome once the initial MVP lands.
+This is an early-stage project. Issues, ideas, and pull requests are welcome once the initial MVP lands. Before proposing changes, read [docs/PDR.md §3 (non-goals)](docs/PDR.md#3-non-goals-what-filmvault-explicitly-is-not) — it saves a lot of discussion.
 
 ## License
 
