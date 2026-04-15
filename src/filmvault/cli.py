@@ -17,6 +17,7 @@ import typer
 
 from filmvault import __version__
 from filmvault.console import console, error, info
+from filmvault.scan import render_scan_report, scan_folder
 
 app = typer.Typer(
     name="filmvault",
@@ -54,9 +55,14 @@ def scan(
     ],
 ) -> None:
     """Detect video files in a folder and print a summary. No writes."""
-    info(f"scan: {folder}")
-    error("scan is not implemented yet.", hint="This command will be added in the next iteration.")
-    raise typer.Exit(code=1)
+    info(f"Scanning {folder}")
+    try:
+        result = scan_folder(folder)
+    except (FileNotFoundError, NotADirectoryError) as exc:
+        error(str(exc), hint="Pass a path to an existing directory.")
+        raise typer.Exit(code=1) from exc
+    render_scan_report(result, console)
+    # Empty folder is a valid result, not an error (architecture.md §7.2).
 
 
 @app.command()
