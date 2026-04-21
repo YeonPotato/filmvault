@@ -1,0 +1,2 @@
+# Force LF on shell scripts (Windows Git Bash breaks on CRLF shebangs)
+*.sh text eol=lf
